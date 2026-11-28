@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axon Lab | Experiencia - Halliburton</title>
+  
+  <link rel="icon" href="assets/images/Logo.png" type="image/x-icon" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            axonBlue: '#0052CC',
+            axonDark: '#0A0F1A',
+            axonPanel: '#111827',
+            axonText: '#E2E8F0',
+            halliRed: '#CC0000' /* Color Rojo Halliburton Temporal */
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* Estado activo del sidebar */
+    .sidebar.active { transform: translateX(0); }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans h-screen flex flex-col overflow-hidden relative">
+
+  <!-- HEADER -->
+  <header class="top-nav h-16 bg-white/90 backdrop-blur-md border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 z-50 shrink-0 relative shadow-sm">
+      <div class="brand flex items-center gap-3">
+        <button id="sidebarToggle" class="text-2xl text-gray-700 hover:text-halliRed focus:outline-none transition-colors mr-2" aria-label="Abrir menú lateral">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <img src="assets/images/Logo.png" alt="Axon Lab" class="h-8 w-8 object-contain bg-gray-100 rounded" onerror="this.src='https://placehold.co/32x32/CC0000/FFFFFF?text=AL'" />
+        <span class="brand-name text-xl font-bold tracking-wider text-gray-900">AXON <span class="text-halliRed">LAB</span></span>
+      </div>
+      
+      <nav class="site-menu hidden md:flex gap-6 font-medium items-center text-gray-600">
+        <a href="index.html" class="hover:text-halliRed transition-colors">Inicio</a>
+        <a href="servicios.html" class="hover:text-halliRed transition-colors">Servicios</a>
+        <a href="alquiler.html" class="hover:text-halliRed transition-colors">Alquiler</a>
+        <a href="clases.html" class="hover:text-halliRed transition-colors">Capacitación</a>
+        <a href="tienda.html" class="hover:text-halliRed transition-colors">Tienda</a>
+        <a href="https://wa.me/59171060734" target="_blank" class="bg-halliRed hover:bg-red-800 text-white px-4 py-1.5 rounded-md font-semibold transition-all text-sm shadow-[0_0_10px_rgba(204,0,0,0.3)]">
+          Cotizar
+        </a>
+      </nav>
+      
+      <div class="md:hidden flex items-center">
+        <button id="mobileMenuToggle" class="text-2xl text-gray-600 hover:text-halliRed focus:outline-none transition-colors" aria-label="Abrir menú principal">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      
+        <div id="mobileDropdown" class="absolute top-16 right-4 bg-white border border-gray-200 rounded-xl shadow-2xl p-2 flex flex-col gap-1 w-48 opacity-0 invisible scale-95 origin-top-right transition-all duration-200 z-50">
+          <a href="index.html" class="px-4 py-2 text-sm text-gray-700 hover:text-halliRed hover:bg-red-50 rounded-lg transition-colors"><i class="fa-solid fa-house w-5 text-halliRed"></i> Inicio</a>
+          <a href="servicios.html" class="px-4 py-2 text-sm text-gray-700 hover:text-halliRed hover:bg-red-50 rounded-lg transition-colors"><i class="fa-solid fa-industry w-5 text-halliRed"></i> Servicios</a>
+          <a href="alquiler.html" class="px-4 py-2 text-sm text-gray-700 hover:text-halliRed hover:bg-red-50 rounded-lg transition-colors"><i class="fa-solid fa-boxes-packing w-5 text-halliRed"></i> Alquiler</a>
+          <a href="clases.html" class="px-4 py-2 text-sm text-gray-700 hover:text-halliRed hover:bg-red-50 rounded-lg transition-colors"><i class="fa-solid fa-graduation-cap w-5 text-halliRed"></i> Capacitación</a>
+          <a href="tienda.html" class="px-4 py-2 text-sm text-gray-700 hover:text-halliRed hover:bg-red-50 rounded-lg transition-colors"><i class="fa-solid fa-cart-shopping w-5 text-halliRed"></i> Tienda</a>
+          <a href="https://wa.me/59171060734" target="_blank" class="bg-halliRed hover:bg-red-800 text-white px-4 py-1.5 rounded-md font-semibold transition-all text-sm shadow-[0_0_10px_rgba(204,0,0,0.3)] mt-2">
+            Cotizar
+          </a>
+        </div>
+      </div>
+  </header>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <div class="layout flex flex-1 overflow-hidden relative">
+    
+    <!-- SIDEBAR OFF-CANVAS -->
+    <aside id="mainSidebar" class="sidebar fixed inset-y-0 left-0 pt-16 z-40 w-64 bg-white border-r border-gray-200 flex flex-col -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+      <nav class="flex-1 overflow-y-auto p-4 mt-4">
+        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 px-4">Experiencia</p>
+        <ul class="flex flex-col gap-2">
+          <li><a href="PE.html#Production-Enhancement" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-halliRed rounded-md transition-colors"><i class="fa-solid fa-microchip w-5"></i> Production Enhancement</a></li>
+          <li><a href="IEM.html#Internal-Equipment-Maintenance" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-halliRed rounded-md transition-colors"><i class="fa-solid fa-industry w-5"></i> Internal Equipment Maintenance</a></li>
+          <li><a href="galeria.html#main" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-halliRed rounded-md transition-colors"><i class="fa-solid fa-network-wired w-5"></i> DEEP PROGRAM</a></li>
+          
+          <div class="h-px bg-gray-200 my-2"></div>
+          
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 px-4 mt-2">Perfiles LinkedIn</p>
+          <li><a href="https://www.linkedin.com/in/asa101?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-halliRed rounded-md transition-colors"><i class="fa-solid fa-graduation-cap w-5"></i> Andrea Sanchez Asillanes</a></li>
+          <li><a href="https://www.linkedin.com/in/julio-cesar-angulo-justiniano-143ba0211/" class="flex items-center gap-3 px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-halliRed rounded-md transition-colors"><i class="fa-solid fa-headset w-5"></i> Julio Cesar Angulo Justiniano</a></li>
+        </ul>
+      </nav>
+
+      <div class="p-6 border-t border-gray-200 flex flex-col gap-4 bg-gray-50">
+        <a href="mailto:contacto@axonlab.com.bo" class="text-xs text-gray-600 hover:text-halliRed transition-colors flex items-center gap-2 break-all">
+            <i class="fa-regular fa-envelope text-halliRed text-sm"></i> contacto@axonlab.com.bo
+        </a>
+        <div class="flex justify-between items-center px-2 pt-2 border-t border-gray-200 text-xl">
+          <a href="https://www.instagram.com/axonlab.tech?utm_source=qr" target="_blank" aria-label="Instagram" class="text-gray-400 hover:text-halliRed hover:scale-110 transition-all"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61579117093414" target="_blank" aria-label="Facebook" class="text-gray-400 hover:text-halliRed hover:scale-110 transition-all"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.linkedin.com/in/julio-cesar-angulo-justiniano-143ba0211/" target="_blank" aria-label="LinkedIn" class="text-gray-400 hover:text-halliRed hover:scale-110 transition-all"><i class="fab fa-linkedin"></i></a>
+          <a href="https://wa.me/59171060734" target="_blank" aria-label="WhatsApp" class="text-gray-400 hover:text-halliRed hover:scale-110 transition-all"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- OVERLAY SIDEBAR -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/40 z-30 hidden transition-opacity duration-300 backdrop-blur-sm"></div>
+
+    <!-- CONTENIDO PRINCIPAL (MAIN) -->
+    <main class="main-content flex-1 overflow-y-auto bg-gray-50 relative w-full">
+      
+      <!-- Efecto Glow de fondo (Rojo sutil) -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[500px] bg-red-600/5 blur-[150px] pointer-events-none"></div>
+
+      <div class="p-6 lg:p-12 max-w-7xl mx-auto relative z-10">
+        
+        <!-- Header de Galería -->
+        <div class="mb-12 border-b border-gray-200 pb-8 mt-4">
+            <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 text-halliRed font-bold tracking-widest uppercase text-xs px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-oil-well"></i> Track Record
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black text-gray-900 mb-4 tracking-tight">Experiencia Programa DEEP 2026: <span class="text-halliRed">Halliburton</span></h1>
+            <p class="text-gray-600 max-w-2xl text-sm md:text-base leading-relaxed">
+                Recopilación de experiencias durante el programa DEEP en la rotación entre Production Enhancement e Internal Equipment Maintenance - Andrea Sanchez Asillanes y Julio Cesar Angulo Justiniano.
+            </p>
+        </div>
+
+        <!-- Grid de Galería -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-20">
+            
+            <!-- Tarjeta 1 -->
+            <div class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-halliRed/60 hover:shadow-[0_10px_30px_rgba(204,0,0,0.12)] transition-all duration-300 hover:-translate-y-1">
+                <div class="relative w-full aspect-video overflow-hidden bg-gray-100">
+                    <img src="../assets/DEEP/PE/1.1.jpeg" alt="Mantenimiento de Sensores LWD" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-halliRed transition-colors">Muchas gracias por la oportunidad de formar parte de este programa.</h3>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-halliRed/60 hover:shadow-[0_10px_30px_rgba(204,0,0,0.12)] transition-all duration-300 hover:-translate-y-1">
+                <div class="relative w-full aspect-video overflow-hidden bg-gray-100">
+                    <img src="../assets/DEEP/PE/1.2.jpeg" alt="Operaciones en Pozo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-halliRed transition-colors">Experiencia en Production Enhancement</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Una etapa llena de aprendizaje, oportunidades de crecimiento y conocer nuevos horizontes. Dale click a la imagen para ver más de esta etapa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-halliRed/60 hover:shadow-[0_10px_30px_rgba(204,0,0,0.12)] transition-all duration-300 hover:-translate-y-1">
+                <div class="relative w-full aspect-video overflow-hidden bg-gray-100">
+                    <img src="../assets/DEEP/PE/1.3.jpg" alt="Diagnóstico Electrónico de Circuitos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-halliRed transition-colors">Experiencia en Internal Equipment Maintenance</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Una experiencia llena de aprendizaje y oportunidades de crecimiento. Dale click a la imagen para ver más de esta etapa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-halliRed/60 hover:shadow-[0_10px_30px_rgba(204,0,0,0.12)] transition-all duration-300 hover:-translate-y-1">
+                <div class="relative w-full aspect-video overflow-hidden bg-gray-100">
+                    <img src="../assets/DEEP/PE/1.4.JPG" alt="Telemetría MWD" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-halliRed transition-colors">1era Rotación de DEEPers en Producción.</h3>
+                </div>
+            </div>
+
+                        <!-- Tarjeta 4 -->
+            <div class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-halliRed/60 hover:shadow-[0_10px_30px_rgba(204,0,0,0.12)] transition-all duration-300 hover:-translate-y-1">
+                <div class="relative w-full aspect-video overflow-hidden bg-gray-100">
+                    <img src="../assets/DEEP/PE/1.5.JPG" alt="Telemetría MWD" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-halliRed transition-colors">1era Rotación de DEEPers en Producción.</h3>
+                </div>
+            </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+  
+  <!-- SCRIPTS -->
+  <script>
+      // 1. Lógica del menú lateral (Sidebar Izquierdo)
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('mainSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+
+      function toggleSidebar() {
+          sidebar.classList.toggle('-translate-x-full');
+          overlay.classList.toggle('hidden');
+      }
+
+      sidebarToggle.addEventListener('click', toggleSidebar);
+      overlay.addEventListener('click', toggleSidebar);
+
+      // 2. Lógica del Menú Desplegable Superior (Móviles)
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileDropdown = document.getElementById('mobileDropdown');
+
+      mobileMenuToggle.addEventListener('click', () => {
+          mobileDropdown.classList.toggle('opacity-0');
+          mobileDropdown.classList.toggle('invisible');
+          mobileDropdown.classList.toggle('scale-95');
+      });
+
+      // Cerrar el menú desplegable si se hace clic fuera de él
+      document.addEventListener('click', (event) => {
+          if (!mobileMenuToggle.contains(event.target) && !mobileDropdown.contains(event.target)) {
+              mobileDropdown.classList.add('opacity-0', 'invisible', 'scale-95');
+          }
+      });
+  </script>
+</body>
+</html>
