@@ -1,0 +1,22 @@
+---
+const { numero, enunciado } = Astro.props;
+---
+
+<div class="my-8 bg-slate-900/90 border border-gray-800 rounded-xl overflow-hidden shadow-lg not-prose">
+  <div class="p-5 border-b border-gray-800/80">
+    <span class="inline-block text-xs font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded mb-2">
+      Ejercicio {numero}
+    </span>
+    <p class="text-slate-200 font-medium leading-relaxed">{enunciado}</p>
+  </div>
+
+  <details class="group bg-gray-950/60">
+    <summary class="px-5 py-3 text-sm font-semibold text-sky-400 hover:text-sky-300 cursor-pointer flex items-center justify-between select-none list-none">
+      <span><i class="fa-solid fa-lightbulb mr-2"></i> Ver resolución paso a paso</span>
+      <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-open:rotate-180"></i>
+    </summary>
+    <div class="p-5 pt-3 border-t border-gray-800 text-slate-300 text-sm leading-relaxed prose prose-invert max-w-none">
+      <slot />
+    </div>
+  </details>
+</div>

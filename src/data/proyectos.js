@@ -1,0 +1,122 @@
+export const categoriasProyectos = [
+  { id: 'todos', label: 'Todos los Proyectos', icon: 'fa-layer-group' },
+  { id: 'ia', label: 'IA & Redes Neuronales', icon: 'fa-brain' },
+  { id: 'iot', label: 'IoT & Telemetría', icon: 'fa-microchip' },
+  { id: 'academia', label: 'Control & Academia', icon: 'fa-wave-square' },
+];
+
+export const proyectosList = [
+  {
+    id: 'prediccion-eolica-ia',
+    destacado: true,
+    categoria: 'ia',
+    categoriaLabel: 'IA & Series de Tiempo',
+    estado: 'I+D · Optimización',
+    estadoColor: 'amber',
+    icono: 'fa-wind',
+    titulo: 'Predicción de Generación Eólica con Redes Neuronales',
+    subtitulo: 'Pronóstico de potencia y tendencias energéticas',
+    descripcion:
+      'Modelo predictivo basado en redes neuronales profundas entrenado sobre registros meteorológicos históricos para anticipar cambios de tendencia y generación eléctrica en turbinas eólicas.',
+    pipeline: {
+      entrada: 'Series temporales de velocidad/dirección de viento y variables atmosféricas.',
+      procesamiento: 'Auditoría e higiene de datos, normalización y partición temporal estricta en Python.',
+      salida: 'Curva de potencia pronosticada para despacho y balanceo energético.',
+    },
+    stack: ['Python', 'Redes Neuronales', 'Series de Tiempo', 'Data Hygiene'],
+    ctaTipo: 'whatsapp',
+    ctaTexto: 'Consultar Modelo',
+    waMensaje:
+      'Hola Ing. Julio, me interesa conocer más sobre su proyecto de predicción de generación eólica con redes neuronales.',
+  },
+  {
+    id: 'monitoreo-vibraciones-nn',
+    destacado: true,
+    categoria: 'ia',
+    categoriaLabel: 'Mantenimiento Predictivo',
+    estado: 'En Desarrollo',
+    estadoColor: 'blue',
+    icono: 'fa-wave-square',
+    titulo: 'Monitoreo de Vibraciones con Redes Neuronales',
+    subtitulo: 'Diagnóstico temprano de maquinaria rotativa',
+    descripcion:
+      'Sistema de análisis vibracional que combina procesamiento digital de señales y redes neuronales para detectar anomalías mecánicas antes de que ocurran fallas críticas en planta.',
+    pipeline: {
+      entrada: 'Señales acelerométricas triaxiales capturadas en motores y equipos rotativos.',
+      procesamiento: 'Extracción de rasgos espectrales (FFT) y clasificación mediante red neuronal.',
+      salida: 'Detección temprana de desbalanceo, desalineación o desgaste de rodamientos.',
+    },
+    stack: ['Python', 'Deep Learning', 'DSP / FFT', 'Edge Telemetry'],
+    ctaTipo: 'whatsapp',
+    ctaTexto: 'Consultar Arquitectura',
+    waMensaje:
+      'Hola Ing. Julio, quisiera conversar sobre el sistema de monitoreo de vibraciones con redes neuronales.',
+  },
+  {
+    id: 'axon-ai-core',
+    destacado: false,
+    categoria: 'ia',
+    categoriaLabel: 'Arquitectura IA',
+    estado: 'En Progreso',
+    estadoColor: 'blue',
+    icono: 'fa-brain',
+    titulo: 'Axon AI Core — Motor de Asistencia e Ingeniería',
+    subtitulo: 'Ecosistema propio de automatización e inferencia',
+    descripcion:
+      'Desarrollo de infraestructura propia de inteligencia artificial orientada a resolver cálculos de ingeniería, estructurar flujos técnicos y desplegar herramientas interactivas vía API.',
+    pipeline: {
+      entrada: 'Consultas técnicas, datasets operativos y disparadores de automatización.',
+      procesamiento: 'Microservicios en Python/FastAPI, orquestación modular e inferencia de modelos.',
+      salida: 'Respuestas técnicas fundamentadas, análisis automatizado y APIs de cálculo.',
+    },
+    stack: ['Python', 'FastAPI', 'LLMs / Agentes', 'Docker'],
+    ctaTipo: 'whatsapp',
+    ctaTexto: 'Explorar Colaboración',
+    waMensaje:
+      'Hola Ing. Julio, me gustaría conocer más sobre su desarrollo de IA propia y automatización.',
+  },
+  {
+    id: 'axon-node-pro',
+    destacado: false,
+    categoria: 'iot',
+    categoriaLabel: 'Hardware & LPWAN',
+    estado: 'Vigente',
+    estadoColor: 'emerald',
+    icono: 'fa-tower-broadcast',
+    titulo: 'Axon Node Pro v1.1',
+    subtitulo: 'Nodos de telemetría de ultra bajo consumo',
+    descripcion:
+      'Sistema modular de adquisición de variables físicas ambientales y de suelo con transmisión de largo alcance y gestión energética optimizada para operación continua en campo.',
+    pipeline: {
+      entrada: 'Sensores digitales de precisión (I2C) y monitoreo de voltaje de celda.',
+      procesamiento: 'Firmware en ciclos de Deep Sleep sobre arquitectura RISC-V / ESP32.',
+      salida: 'Payloads compactos vía LoRaWAN / Wi-Fi hacia tableros y alertas.',
+    },
+    stack: ['ESP32', 'LoRaWAN', 'C++ / Embedded', 'Python'],
+    ctaTipo: 'link',
+    ctaTexto: 'Ver Soluciones IoT',
+    url: '/servicios#industriallorawan',
+  },
+  {
+    id: 'teoria-control-1',
+    destacado: false,
+    categoria: 'academia',
+    categoriaLabel: 'Control & Simulación',
+    estado: 'Académico',
+    estadoColor: 'gray',
+    icono: 'fa-sliders',
+    titulo: 'Plataforma Interactiva de Control I',
+    subtitulo: 'Modelado dinámico, Laplace y respuesta transitoria',
+    descripcion:
+      'Entorno abierto de guías de ingeniería, resolución paso a paso y herramientas de cálculo simbólico para el análisis y diseño de sistemas en lazo cerrado.',
+    pipeline: {
+      entrada: 'Ecuaciones diferenciales y funciones de transferencia G(s).',
+      procesamiento: 'Cálculo simbólico y numérico mediante motor matemático en Python.',
+      salida: 'Respuesta al escalón, polos/ceros y lecciones interactivas.',
+    },
+    stack: ['Control Clásico', 'Python / SymPy', 'MATLAB', 'Astro / MDX'],
+    ctaTipo: 'link',
+    ctaTexto: 'Abrir Curso',
+    url: '/cursos/control/unidad-1',
+  },
+];

@@ -1,0 +1,43 @@
+---
+layout: ../../../layouts/LessonLayout.astro
+title: "Unidad 1: Modelado de sistemas físicos"
+resumen: "En esta unidad aprenderemos a modelar sistemas físicos mediante ecuaciones diferenciales, lo que nos permitirá representar matemáticamente el comportamiento de motores, circuitos eléctricos y sistemas mecánicos."
+---
+import VideoClase from '../../../components/VideoClase.astro';
+import Ejercicio from '../../../components/Ejercicio.astro';
+import Formula from '../../../components/Formula.astro';
+
+<VideoClase id="dQw4w9WgXcQ" titulo="Clase 1.1: Introducción al Modelado Dinámico" />
+
+## 1. Introducción a los sistemas de control
+
+El objetivo principal de un sistema de control es mantener un proceso en las condiciones de operación deseadas, de forma segura y económica.
+
+### 1.1. Conceptos básicos y terminologías
+
+* **Variable controlada:** Es la cantidad o condición que se mide y se controla (salida del sistema).
+* **Variable manipulada:** Es la cantidad o condición que el controlador varía para afectar el valor de la variable controlada.
+* **Planta:** Es el proceso o sistema físico que queremos controlar.
+* **Perturbación:** Es cualquier influencia externa que afecta el comportamiento de la planta.
+* **Sensor:** Dispositivo que mide la variable de interés y proporciona retroalimentación.
+* **Controlador:** Algoritmo o dispositivo que procesa la información del sensor y genera una señal de control.
+* **Actuador:** Dispositivo que recibe la señal de control y actúa sobre la planta.
+
+![Diagrama de Planta de Control](/assets/images/Curso_control/Planta_1.png)
+
+## 2. Función de Transferencia
+
+Para sistemas lineales invariantes en el tiempo (LTI) con condiciones iniciales nulas, la función de transferencia $G(s)$ se expresa como:
+
+<Formula tex={String.raw`G(s) = \frac{Y(s)}{U(s)} = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}`} />
+
+## 3. Ejercicios Propuestos
+
+<Ejercicio
+  numero="1.1"
+  enunciado="Obtenga la función de transferencia Vc(s)/Vin(s) de un circuito RC serie con R = 10 kΩ y C = 100 µF."
+>
+  Aplicando la ley de voltajes de Kirchhoff en el dominio de Laplace (<Formula inline tex={String.raw`Z_C(s) = \frac{1}{sC}`} />):
+
+  <Formula tex={String.raw`G(s) = \frac{V_c(s)}{V_{in}(s)} = \frac{1}{RCs + 1} = \frac{1}{s + 1}`} />
+</Ejercicio>

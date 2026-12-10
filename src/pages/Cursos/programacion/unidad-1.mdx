@@ -1,0 +1,117 @@
+---
+layout: ../../../layouts/LessonLayout.astro
+title: "Unidad 1: Fundamentos, Variables y Tipado"
+resumen: "En esta primera unidad configuraremos nuestro flujo de trabajo en Python, comprenderemos cómo se almacenan los distintos tipos de datos en memoria y aplicaremos operadores aritméticos y lógicos para resolver cálculos de ingeniería."
+---
+import VideoClase from '../../../components/VideoClase.astro';
+import Ejercicio from '../../../components/Ejercicio.astro';
+import Formula from '../../../components/Formula.astro';
+
+<VideoClase id="dQw4w9WgXcQ" titulo="Clase 1.1: Entorno de trabajo, variables y tipos de datos en Python" />
+
+## 1.1. Entorno de trabajo y ejecución de scripts
+
+A diferencia de los lenguajes compilados como C/C++ (que usamos en microcontroladores), **Python es un lenguaje interpretado**. Esto significa que puedes ejecutar instrucciones línea por línea o correr archivos completos con extensión `.py` de forma inmediata, lo que acelera enormemente el análisis de datos y el prototipado de algoritmos.
+
+Para verificar que tu entorno funciona correctamente, crea un archivo llamado `hola_axon.py` y ejecuta tu primera instrucción de salida por consola:
+
+```python
+# Todo lo que inicia con '#' es un comentario y Python lo ignora al ejecutar
+print("Sistema Axon Lab inicializado correctamente")
+```
+
+---
+
+## 1.2. Variables dinámicas y tipos de datos primitivos
+
+En Python no necesitas declarar explícitamente si una variable será un número entero o un texto antes de usarla; el intérprete deduce el tipo automáticamente al asignarle un valor (**tipado dinámico**):
+
+* **`int` (Enteros):** Números sin parte decimal (conteos de ciclos, pines GPIO, muestras).
+* **`float` (Flotantes):** Números reales con punto decimal (voltajes, temperaturas, coeficientes).
+* **`str` (Cadenas de texto):** Secuencias de caracteres encerradas entre comillas simples o dobles.
+* **`bool` (Booleanos):** Valores lógicos binarios (`True` o `False`) para toma de decisiones.
+
+```python
+# Declaración de variables con distintos tipos de datos
+dispositivo = "Nodo_LoRa_01"   # str (Cadena de texto)
+canal_adc = 4                  # int (Entero)
+voltaje_bateria = 3.85         # float (Flotante)
+en_linea = True                # bool (Booleano)
+
+# La función type() nos permite inspeccionar el tipo asignado en memoria
+print(dispositivo, "->", type(dispositivo))
+print(voltaje_bateria, "->", type(voltaje_bateria))
+```
+
+---
+
+## 1.3. Operadores matemáticos y expresiones lógicas
+
+Python incorpora operadores aritméticos directos que usaremos constantemente para escalar lecturas de sensores y evaluar ecuaciones físicas:
+
+| Operador | Operación | Ejemplo | Resultado |
+| :--- | :--- | :--- | :--- |
+| `+` / `-` | Suma y resta | `12.5 + 3.3` | `15.8` |
+| `*` / `/` | Multiplicación y división real | `24 / 5` | `4.8` |
+| `//` | División entera (descarta decimales) | `24 // 5` | `4` |
+| `%` | Módulo (residuo de la división) | `24 % 5` | `4` |
+| `**` | Potencia | `2 ** 10` | `1024` |
+
+### Ejemplo aplicado: Cálculo de potencia eléctrica
+
+Supongamos que queremos calcular la potencia disipada en una carga resistiva mediante <Formula inline tex={String.raw`P = V \cdot I`} /> y verificar si supera un umbral de seguridad:
+
+```python
+voltaje = 24.0       # Voltios (V)
+corriente = 1.75     # Amperios (A)
+
+potencia = voltaje * corriente
+sobrecarga = potencia > 40.0   # Operador relacional: devuelve True o False
+
+print(f"Potencia calculada: {potencia} W")
+print(f"¿Alerta de sobrecarga?: {sobrecarga}")
+```
+
+---
+
+## 1.4. Ejercicios Prácticos
+
+Intenta resolver los siguientes problemas en tu editor antes de desplegar la solución paso a paso.
+
+<Ejercicio
+  numero="1.1"
+  enunciado="Un conversor analógico-digital (ADC) de 12 bits entrega valores enteros entre 0 y 4095 para un rango de 0 V a 3.3 V. Escribe un script que convierta una lectura cruda de 2480 a voltaje real redondeado a 3 decimales."
+>
+  La relación lineal de conversión del ADC está dada por:
+
+  <Formula tex={String.raw`V_{in} = \frac{\text{Lectura}}{4095} \times 3.3`} />
+
+  En Python usamos la función incorporada `round(valor, decimales)` para formatear el resultado:
+
+  ```python
+  lectura_adc = 2480
+  resolucion_max = 4095
+  voltaje_ref = 3.3
+
+  voltaje_real = (lectura_adc / resolucion_max) * voltaje_ref
+  print("Voltaje medido:", round(voltaje_real, 3), "V")
+  # Salida: Voltaje medido: 1.999 V
+  ```
+</Ejercicio>
+
+<Ejercicio
+  numero="1.2"
+  enunciado="Define las variables para un sistema de monitoreo térmico donde la temperatura actual es 68.5 °C y el ventilador auxiliar está apagado (False). Crea una variable booleana llamada 'alarma_critica' que sea True si la temperatura supera los 65.0 °C y el ventilador está apagado."
+>
+  Combinamos operadores relacionales (`>`) con el operador lógico `and` (y `not` para negar el estado del ventilador):
+
+  ```python
+  temperatura = 68.5
+  ventilador_activo = False
+
+  alarma_critica = (temperatura > 65.0) and (not ventilador_activo)
+
+  print("Estado de alarma crítica:", alarma_critica)
+  # Salida: Estado de alarma crítica: True
+  ```
+</Ejercicio>

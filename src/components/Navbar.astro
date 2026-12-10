@@ -1,0 +1,102 @@
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navLinks = [
+  { href: '/', label: 'Inicio', icon: 'fa-house' },
+  { href: '/servicios', label: 'Servicios', icon: 'fa-industry' },
+  { href: '/alquiler', label: 'Alquiler', icon: 'fa-boxes-packing' },
+  { href: '/clases', label: 'Capacitación', icon: 'fa-graduation-cap' },
+  { href: '/gadgets', label: 'Tienda gadgets', icon: 'fa-cart-shopping' },
+  { href: '/b2b', label: 'Tienda B2B', icon: 'fa-briefcase' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  if (href === '/clases') return currentPath.startsWith('/clases') || currentPath.startsWith('/cursos');
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="top-nav h-16 bg-axonDark/90 backdrop-blur-md border-b border-gray-800 flex items-center justify-between px-4 lg:px-8 z-50 shrink-0 relative">
+  <div class="brand flex items-center gap-3">
+    <button
+      id="sidebarToggle"
+      class="text-2xl hover:text-blue-400 focus:outline-none transition-colors mr-2 cursor-pointer"
+      aria-label="Abrir menú lateral"
+    >
+      <i class="fa-solid fa-bars-staggered"></i>
+    </button>
+    <a href="/" class="flex items-center gap-3">
+      <img
+        src="/assets/images/Logo.png"
+        alt="Axon Lab"
+        class="h-8 w-8 object-contain bg-white/10 rounded"
+        onerror="this.src='https://via.placeholder.com/32x32/0052CC/FFFFFF?text=AL'"
+      />
+      <span class="brand-name text-xl font-bold tracking-wider text-white">
+        AXON <span class="text-blue-500">LAB</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- Menú Escritorio -->
+  <nav class="site-menu hidden md:flex gap-6 font-medium items-center">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class:list={[
+          'transition-colors',
+          isActive(link.href) ? 'text-blue-400 font-semibold' : 'text-gray-300 hover:text-blue-400',
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href="https://wa.me/59171060734"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bg-axonBlue hover:bg-blue-600 text-white px-4 py-1.5 rounded-md font-semibold transition-all text-sm shadow-[0_0_10px_rgba(0,82,204,0.4)]"
+    >
+      Cotizar
+    </a>
+  </nav>
+
+  <!-- Menú Móvil -->
+  <div class="md:hidden flex items-center">
+    <button
+      id="mobileMenuToggle"
+      class="text-2xl text-gray-300 hover:text-white focus:outline-none transition-colors"
+      aria-label="Abrir menú principal"
+    >
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+    </button>
+
+    <div
+      id="mobileDropdown"
+      class="absolute top-16 right-4 bg-axonPanel border border-gray-700 rounded-xl shadow-2xl p-2 flex flex-col gap-1 w-52 opacity-0 invisible scale-95 origin-top-right transition-all duration-200 z-50"
+    >
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'px-4 py-2 text-sm rounded-lg transition-colors flex items-center',
+            isActive(link.href)
+              ? 'bg-blue-600/20 text-white font-semibold'
+              : 'text-gray-300 hover:text-white hover:bg-blue-600/20',
+          ]}
+        >
+          <i class={`fa-solid ${link.icon} w-5 text-blue-500`}></i> {link.label}
+        </a>
+      ))}
+      <a
+        href="https://wa.me/59171060734"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-1 bg-axonBlue hover:bg-blue-600 text-white px-4 py-2 rounded-md font-semibold transition-all text-sm text-center shadow-[0_0_10px_rgba(0,82,204,0.4)]"
+      >
+        Cotizar
+      </a>
+    </div>
+  </div>
+</header>

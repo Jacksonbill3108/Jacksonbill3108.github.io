@@ -1,0 +1,248 @@
+---
+import { cursos } from '../data/cursos.js';
+import { categoriasTienda, productosTienda } from '../data/tienda.js';
+import { categoriasAlquiler, equiposAlquiler } from '../data/alquiler.js';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const cursoActivo = Object.values(cursos).find(
+  (curso) => currentPath === curso.rutaBase || currentPath.startsWith(`${curso.rutaBase}/`)
+);
+
+const tiendaActiva = currentPath === '/gadgets' ? 'gadgets' : currentPath === '/b2b' ? 'b2b' : null;
+const esAlquiler = currentPath === '/alquiler';
+const sidebarFijoDesktop = Boolean(cursoActivo || tiendaActiva || esAlquiler);
+
+const categoriasDeTienda = tiendaActiva ? categoriasTienda[tiendaActiva] : [];
+const productosDeTienda = tiendaActiva
+  ? productosTienda.filter((p) => Boolean(p.categorias[tiendaActiva]))
+  : [];
+
+const contarProductosTienda = (catId) =>
+  catId === 'todos'
+    ? productosDeTienda.length
+    : productosDeTienda.filter((p) => p.categorias[tiendaActiva] === catId).length;
+
+const equiposActivos = equiposAlquiler.filter((eq) => eq.activo);
+const contarEquipos = (id) =>
+  id === 'todos'
+    ? equiposActivos.length
+    : equiposActivos.filter((eq) => eq.categoriaId === id).length;
+---
+
+<aside
+  id="mainSidebar"
+  class:list={[
+    'sidebar fixed inset-y-0 left-0 pt-16 z-40 w-64 bg-axonPanel border-r border-gray-800 flex flex-col -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl',
+    sidebarFijoDesktop && 'lg:static lg:translate-x-0 lg:pt-0 lg:shadow-none',
+  ]}
+>
+  <nav class="flex-1 overflow-y-auto p-4 mt-2">
+    {cursoActivo ? (
+      <div>
+        {/* 1. MODO TEMARIO DE CURSO */}
+        <a
+          href="/clases"
+          class="flex items-center gap-2 px-3 py-2 mb-4 text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 rounded-md transition-colors"
+        >
+          <i class="fa-solid fa-arrow-left text-blue-400"></i> Todos los cursos
+        </a>
+
+        <div class="px-3 mb-4">
+          <span class="text-[11px] font-mono font-bold text-blue-400 uppercase tracking-wider">
+            {cursoActivo.codigo}
+          </span>
+          <h2 class="text-base font-bold text-white leading-snug">
+            {cursoActivo.titulo}
+          </h2>
+        </div>
+
+        <div class="h-px bg-gray-800 my-3"></div>
+
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 px-3">
+          Contenido del Curso
+        </p>
+
+        <ul class="flex flex-col gap-1.5">
+          {cursoActivo.unidades.map((unidad) => {
+            const activa = currentPath === unidad.url;
+            return (
+              <li>
+                <a
+                  href={unidad.url}
+                  class:list={[
+                    'flex items-start gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors',
+                    activa
+                      ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
+                      : 'text-gray-300 hover:text-white hover:bg-white/5',
+                  ]}
+                >
+                  <i
+                    class:list={[
+                      'fa-solid mt-1 text-xs',
+                      activa ? 'fa-circle-play text-blue-400' : 'fa-file-lines text-gray-500',
+                    ]}
+                  ></i>
+                  <span>{unidad.titulo}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ) : tiendaActiva ? (
+      <div>
+        {/* 2. MODO CATEGORÍAS DE TIENDA (GADGETS O B2B) */}
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-3">
+          Categorías
+        </p>
+        <ul class="flex flex-col gap-1.5">
+          {categoriasDeTienda.map((cat, idx) => (
+            <li>
+              <button
+                type="button"
+                data-filter-btn={cat.id}
+                class:list={[
+                  'w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer text-left',
+                  idx === 0
+                    ? 'bg-emerald-600/20 text-emerald-400 font-semibold border border-emerald-500/30'
+                    : 'text-gray-300 hover:text-white hover:bg-white/5 border border-transparent',
+                ]}
+              >
+                <span class="flex items-center gap-3">
+                  <i class={`fa-solid ${cat.icon} w-4 text-center ${idx === 0 ? 'text-emerald-400' : 'text-gray-400'}`}></i>
+                  <span>{cat.label}</span>
+                </span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">
+                  {contarProductosTienda(cat.id)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : esAlquiler ? (
+      <div>
+        {/* 3. MODO INSTRUMENTAL (AXON RENT) */}
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-3">
+          Instrumental
+        </p>
+        <ul class="flex flex-col gap-1.5">
+          {categoriasAlquiler.map((cat, idx) => (
+            <li>
+              <button
+                type="button"
+                data-filter-btn={cat.id}
+                class:list={[
+                  'w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer text-left',
+                  idx === 0
+                    ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
+                    : 'text-gray-300 hover:text-white hover:bg-white/5 border border-transparent',
+                ]}
+              >
+                <span class="flex items-center gap-3">
+                  <i class={`fa-solid ${cat.icon} w-4 text-center ${idx === 0 ? 'text-blue-400' : 'text-gray-400'}`}></i>
+                  <span>{cat.label}</span>
+                </span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">
+                  {contarEquipos(cat.id)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <div>
+        {/* 4. MODO GENERAL (EMPRESA Y NEGOCIO) */}
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-4">
+          Líneas de Negocio
+        </p>
+        <ul class="flex flex-col gap-2">
+          <li>
+            <a href="/#servicios" class="flex items-center gap-3 px-4 py-2 hover:bg-white/5 rounded-md transition-colors">
+              <i class="fa-solid fa-microchip w-5 text-blue-400"></i> Electrónica PCB
+            </a>
+          </li>
+          <li>
+            <a href="/#automatizacion" class="flex items-center gap-3 px-4 py-2 hover:bg-white/5 rounded-md transition-colors">
+              <i class="fa-solid fa-industry w-5 text-blue-400"></i> Automatización
+            </a>
+          </li>
+          <li>
+            <a href="/#redes" class="flex items-center gap-3 px-4 py-2 hover:bg-white/5 rounded-md transition-colors">
+              <i class="fa-solid fa-network-wired w-5 text-blue-400"></i> Redes & CCTV
+            </a>
+          </li>
+
+          <div class="h-px bg-gray-800 my-2"></div>
+
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-4 mt-2">
+            Empresa
+          </p>
+          <li>
+            <a href="/clases" class="flex items-center gap-3 px-4 py-2 hover:bg-white/5 rounded-md transition-colors">
+              <i class="fa-solid fa-graduation-cap w-5 text-gray-400"></i> Plataforma Educativa
+            </a>
+          </li>
+          <li>
+            <a href="/#contacto" class="flex items-center gap-3 px-4 py-2 hover:bg-white/5 rounded-md transition-colors">
+              <i class="fa-solid fa-headset w-5 text-gray-400"></i> Contacto Corporativo
+            </a>
+          </li>
+          <li>
+            <a href="/projects" class="flex items-center gap-3 px-4 py-2 hover:bg-white/5 rounded-md transition-colors">
+              <i class="fa-solid fa-project-diagram w-5 text-gray-400"></i> Proyectos
+            </a>
+          </li>
+        </ul>
+      </div>
+    )}
+  </nav>
+
+  {/* Pie dinámico del Sidebar */}
+  {tiendaActiva ? (
+    <div class="p-5 border-t border-gray-800 bg-gray-900/30 shrink-0">
+      <a
+        href="https://wa.me/59171060734?text=Hola%20Axon%20Lab,%20tengo%20una%20duda%20sobre%20los%20equipos%20de%20la%20tienda."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 w-full bg-transparent border border-gray-600 hover:border-emerald-500 hover:text-white text-gray-300 py-2.5 rounded-lg font-bold text-sm transition-all"
+      >
+        <i class="fa-solid fa-headset text-emerald-400"></i> Soporte de Ventas
+      </a>
+    </div>
+  ) : esAlquiler ? (
+    <div class="p-6 border-t border-gray-800 bg-gray-900/30 shrink-0">
+      <p class="text-xs text-gray-500 mb-2 font-semibold uppercase tracking-wider">Requisitos de Alquiler:</p>
+      <div class="text-xs text-gray-400 space-y-1.5">
+        <p class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Depósito de Garantía</p>
+        <p class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Firma de Contrato + C.I.</p>
+      </div>
+    </div>
+  ) : (
+    <div class="p-6 border-t border-gray-800 flex flex-col gap-4 bg-gray-900/30 shrink-0">
+      <a
+        href="mailto:contacto@axonlab.com.bo"
+        class="text-xs text-gray-400 hover:text-white transition-colors flex items-center gap-2 break-all"
+      >
+        <i class="fa-regular fa-envelope text-blue-500 text-sm"></i> contacto@axonlab.com.bo
+      </a>
+
+      <div class="flex justify-between items-center px-2 pt-2 border-t border-gray-800/60 text-xl">
+        <a href="https://www.instagram.com/axonlab.tech?utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-gray-500 hover:text-pink-500 hover:scale-110 transition-all">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61579117093414" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-gray-500 hover:text-blue-600 hover:scale-110 transition-all">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/julio-cesar-angulo-justiniano-143ba0211/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-gray-500 hover:text-blue-400 hover:scale-110 transition-all">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://wa.me/59171060734" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="text-gray-500 hover:text-green-500 hover:scale-110 transition-all">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  )}
+</aside>

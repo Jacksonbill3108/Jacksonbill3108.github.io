@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Axon Lab | Ingeniería Electrónica, Software e IA Aplicada',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+
+  <link rel="icon" href="/assets/images/Logo.png" type="image/x-icon" />
+
+  <!-- Iconos FontAwesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Estilos KaTeX para ecuaciones matemáticas en las clases -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+</head>
+
+<body class="bg-axonDark text-axonText font-sans h-screen flex flex-col overflow-hidden relative">
+  <Navbar />
+
+  <div class="layout flex flex-1 overflow-hidden relative">
+    <Sidebar />
+
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-30 hidden transition-opacity duration-300"></div>
+
+    <main class="main-content flex-1 overflow-y-auto bg-axonDark relative w-full">
+      <slot />
+    </main>
+  </div>
+
+  <script>
+    // 1. Lógica del Sidebar Izquierdo
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('mainSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function toggleSidebar() {
+      sidebar?.classList.toggle('-translate-x-full');
+      // En modo curso en desktop (lg:static), alterna ocultarlo si el usuario pulsa el botón
+      if (window.innerWidth >= 1024 && sidebar?.classList.contains('lg:static')) {
+        sidebar.classList.toggle('lg:hidden');
+      } else {
+        overlay?.classList.toggle('hidden');
+      }
+    }
+
+    sidebarToggle?.addEventListener('click', toggleSidebar);
+    overlay?.addEventListener('click', toggleSidebar);
+
+    // 2. Lógica del Menú Desplegable Superior (Móviles)
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileDropdown = document.getElementById('mobileDropdown');
+
+    mobileMenuToggle?.addEventListener('click', () => {
+      mobileDropdown?.classList.toggle('opacity-0');
+      mobileDropdown?.classList.toggle('invisible');
+      mobileDropdown?.classList.toggle('scale-95');
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node;
+      if (mobileMenuToggle && mobileDropdown && !mobileMenuToggle.contains(target) && !mobileDropdown.contains(target)) {
+        mobileDropdown.classList.add('opacity-0', 'invisible', 'scale-95');
+      }
+    });
+  </script>
+</body>
+</html>

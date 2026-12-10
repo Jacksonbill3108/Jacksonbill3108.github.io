@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-axonBlue: #0052CC;
+  --color-axonDark: #0A0F1A;
+  --color-axonPanel: #111827;
+  --color-axonText: #E2E8F0;
+}

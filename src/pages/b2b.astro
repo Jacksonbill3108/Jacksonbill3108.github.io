@@ -1,0 +1,29 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+---
+
+<MainLayout
+  title="Axon Lab | Suministros Tecnológicos B2B"
+  description="Equipos de precisión, herramientas de laboratorio e infraestructura de redes en Santa Cruz, Bolivia. Suministro garantizado para empresas y profesionales."
+>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-green-600/5 blur-[120px] pointer-events-none"></div>
+
+  <div class="p-6 lg:p-12 max-w-7xl mx-auto relative z-10">
+    <section class="mb-10 border-b border-gray-800 pb-8 flex justify-between items-end flex-wrap gap-4">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-3">
+          Suministros <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Tecnológicos</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl">
+          Equipos de precisión, herramientas de laboratorio e infraestructura de redes. Suministro garantizado para empresas y profesionales.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-semibold text-blue-500 bg-white px-4 py-2 rounded-lg border border-blue-700/20">
+        <i class="fa-solid fa-shield-halved"></i> Garantía Axon Lab
+      </div>
+    </section>
+
+    <ProductGrid tienda="b2b" />
+  </div>
+</MainLayout>
