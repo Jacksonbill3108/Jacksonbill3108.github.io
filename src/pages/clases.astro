@@ -1,0 +1,158 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { cursos } from '../data/cursos.js';
+
+const listaCursos = Object.values(cursos).map((curso) => {
+  const lecciones = curso.unidades.filter((u) => !u.esIndice);
+  return {
+    ...curso,
+    totalLecciones: lecciones.length,
+    primeraLeccionUrl: lecciones[0]?.url || curso.rutaBase,
+  };
+});
+
+const themeStyles = {
+  sky: {
+    borderHover: 'hover:border-sky-500/60',
+    glow: 'hover:shadow-[0_12px_35px_rgba(14,165,233,0.12)]',
+    iconBox: 'bg-sky-500/10 text-sky-400 border-sky-500/20 group-hover:bg-sky-500 group-hover:text-white',
+    badge: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+    btnPrimary: 'bg-sky-600 hover:bg-sky-500 text-white',
+  },
+  emerald: {
+    borderHover: 'hover:border-emerald-500/60',
+    glow: 'hover:shadow-[0_12px_35px_rgba(16,185,129,0.12)]',
+    iconBox: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 group-hover:bg-emerald-500 group-hover:text-white',
+    badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+    btnPrimary: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+  },
+};
+---
+
+<MainLayout
+  title="Axon Lab | Academia y Recursos de Ingeniería"
+  description="Plataforma educativa abierta de Axon Lab: cursos de Teoría de Control, Programación en Python, guías de laboratorio y calculadoras de ingeniería."
+>
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-600/5 blur-[150px] pointer-events-none"></div>
+
+  <div class="p-6 lg:p-12 max-w-7xl mx-auto relative z-10">
+    {/* Cabecera Académica */}
+    <section class="mb-10 border-b border-gray-800/80 pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-3 py-1 rounded-full mb-3">
+          <i class="fa-solid fa-graduation-cap"></i> Axon Academy · Acceso Abierto
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-3 tracking-tight">
+          Plataforma <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">Académica</span>
+        </h1>
+        <p class="text-base md:text-lg text-slate-400 max-w-2xl leading-relaxed">
+          Clases estructuradas en video, apuntes matemáticos interactivos, ejercicios resueltos paso a paso y herramientas de cálculo para ingeniería.
+        </p>
+      </div>
+
+      {/* Indicadores rápidos */}
+      <div class="flex items-center gap-4 bg-slate-900/90 border border-gray-800 px-5 py-3.5 rounded-2xl shrink-0">
+        <div>
+          <span class="block text-xl font-black text-white">{listaCursos.length}</span>
+          <span class="text-[11px] font-mono text-slate-400 uppercase">Materias</span>
+        </div>
+        <div class="w-px h-8 bg-gray-800"></div>
+        <div>
+          <span class="block text-xl font-black text-sky-400">LaTeX + Py</span>
+          <span class="text-[11px] font-mono text-slate-400 uppercase">Formato</span>
+        </div>
+      </div>
+    </section>
+
+    {/* Cuadrícula de Materias */}
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+      {listaCursos.map((curso) => {
+        const st = themeStyles[curso.accent] || themeStyles.sky;
+        return (
+          <article
+            class={`bg-slate-900/90 border border-gray-800 rounded-2xl p-7 md:p-8 transition-all duration-300 group flex flex-col justify-between shadow-xl ${st.borderHover} ${st.glow}`}
+          >
+            <div>
+              {/* Fila superior: Ícono + Código + Nivel */}
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class={`w-14 h-14 rounded-2xl border flex items-center justify-center text-2xl transition-all ${st.iconBox}`}>
+                  <i class={curso.icono.startsWith('fa-brands') ? curso.icono : `fa-solid ${curso.icono}`}></i>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-2">
+                  <span class={`text-xs font-mono font-bold px-2.5 py-1 rounded-md border ${st.badge}`}>
+                    {curso.codigo}
+                  </span>
+                  <span class="text-xs font-mono text-slate-400 bg-gray-950/80 border border-gray-800 px-2.5 py-1 rounded-md">
+                    {curso.totalLecciones} {curso.totalLecciones === 1 ? 'Unidad' : 'Unidades'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Título y descripción en contraste cómodo para lectura */}
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">
+                {curso.categoriaLabel} · {curso.nivel}
+              </p>
+              <h2 class="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
+                {curso.titulo}
+              </h2>
+              <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                {curso.descripcion}
+              </p>
+
+              {/* Recursos incluidos en el curso */}
+              <div class="flex flex-wrap gap-2 mb-8">
+                {curso.herramientas.map((tool) => (
+                  <span class="text-xs font-mono text-slate-300 bg-gray-950/90 border border-gray-800 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-check text-[10px] text-sky-400"></i> {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Acciones: Ver Temario Desplegable o Ir directo a Unidad 1 */}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-gray-800/80">
+              <a
+                href={curso.rutaBase}
+                class="w-full text-center bg-gray-800/90 hover:bg-gray-700 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors border border-gray-700 flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-list-ul text-xs text-slate-400"></i> Ver Temario
+              </a>
+              <a
+                href={curso.primeraLeccionUrl}
+                class={`w-full text-center text-sm font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg ${st.btnPrimary}`}
+              >
+                <span>Iniciar Unidad 1</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    {/* Sección de Herramientas Interactivas (Preparada para conectar API FastAPI) */}
+    <section class="bg-gradient-to-r from-slate-900 via-[#0f192e] to-slate-900 border border-gray-800 rounded-2xl p-6 md:p-8 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-flask"></i> Laboratorio Interactivo · Motor Python
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-white mb-2">
+            Calculadoras de Ingeniería y Simulación
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Resuelve transformadas de Laplace simbólicas, analiza polos y ceros de funciones de transferencia $G(s)$ y grafica respuestas al escalón directamente desde el navegador.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <span class="px-4 py-2.5 rounded-xl bg-gray-950/90 border border-gray-800 text-xs font-mono text-slate-300 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            API SymPy / Control · Próximamente
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>

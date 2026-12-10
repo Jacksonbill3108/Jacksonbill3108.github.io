@@ -13,15 +13,19 @@ const unidades = cursoActivo?.unidades ?? [];
 const indiceActual = unidades.findIndex((u) => u.url === currentPath);
 const anterior = indiceActual > 0 ? unidades[indiceActual - 1] : null;
 const siguiente = indiceActual >= 0 && indiceActual < unidades.length - 1 ? unidades[indiceActual + 1] : null;
+
+const esEmerald = cursoActivo?.accent === 'emerald';
+const accentText = esEmerald ? 'text-emerald-400' : 'text-sky-400';
+const accentBorder = esEmerald ? 'border-emerald-500' : 'border-sky-500';
 ---
 
 <MainLayout title={`Axon Lab | ${frontmatter.title}`}>
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-blue-600/5 blur-[120px] pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-sky-600/5 blur-[120px] pointer-events-none"></div>
 
   <div class="p-6 lg:p-12 max-w-4xl mx-auto relative z-10">
     <a
       href={cursoActivo ? cursoActivo.rutaBase : '/clases'}
-      class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 mb-6 transition-colors text-xs font-bold uppercase tracking-wider"
+      class={`inline-flex items-center gap-2 ${accentText} hover:opacity-80 mb-6 transition-opacity text-xs font-bold uppercase tracking-wider`}
     >
       <i class="fa-solid fa-arrow-left"></i>
       {cursoActivo ? `${cursoActivo.codigo} · ${cursoActivo.titulo}` : 'Volver a Capacitación'}
@@ -32,27 +36,26 @@ const siguiente = indiceActual >= 0 && indiceActual < unidades.length - 1 ? unid
     </h1>
 
     {frontmatter.resumen && (
-      <p class="text-lg text-gray-300 mb-10 leading-relaxed bg-gray-900/50 p-6 rounded-xl border-l-4 border-blue-500 shadow-md">
+      <p class={`text-base md:text-lg text-slate-300 mb-10 leading-relaxed bg-slate-900/80 p-6 rounded-xl border-l-4 ${accentBorder} shadow-md`}>
         {frontmatter.resumen}
       </p>
     )}
 
-    <article class="prose prose-invert prose-blue max-w-none text-gray-300 prose-headings:text-white prose-strong:text-white prose-code:text-blue-300 prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-gray-700 prose-pre:rounded-xl">
+    <article class="prose prose-invert max-w-none text-slate-300 prose-headings:text-white prose-strong:text-white prose-code:text-sky-300 prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-gray-700 prose-pre:rounded-xl">
       <slot />
     </article>
 
-    {/* Navegación inferior automática entre unidades */}
     {(anterior || siguiente) && (
       <div class="mt-16 pt-8 border-t border-gray-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
         {anterior ? (
           <a
             href={anterior.url}
-            class="p-4 rounded-xl bg-axonPanel border border-gray-800 hover:border-blue-500/50 transition-all group"
+            class="p-4 rounded-xl bg-slate-900 border border-gray-800 hover:border-sky-500/50 transition-all group"
           >
-            <span class="text-xs text-gray-500 uppercase tracking-wider block mb-1">
+            <span class="text-xs text-slate-500 uppercase tracking-wider block mb-1">
               <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
             </span>
-            <span class="text-sm font-bold text-gray-200 group-hover:text-blue-400 transition-colors">
+            <span class="text-sm font-bold text-slate-200 group-hover:text-sky-400 transition-colors">
               {anterior.titulo}
             </span>
           </a>
@@ -61,12 +64,12 @@ const siguiente = indiceActual >= 0 && indiceActual < unidades.length - 1 ? unid
         {siguiente && (
           <a
             href={siguiente.url}
-            class="p-4 rounded-xl bg-axonPanel border border-gray-800 hover:border-blue-500/50 transition-all text-right group"
+            class="p-4 rounded-xl bg-slate-900 border border-gray-800 hover:border-sky-500/50 transition-all text-right group"
           >
-            <span class="text-xs text-gray-500 uppercase tracking-wider block mb-1">
+            <span class="text-xs text-slate-500 uppercase tracking-wider block mb-1">
               Siguiente <i class="fa-solid fa-arrow-right ml-1"></i>
             </span>
-            <span class="text-sm font-bold text-gray-200 group-hover:text-blue-400 transition-colors">
+            <span class="text-sm font-bold text-slate-200 group-hover:text-sky-400 transition-colors">
               {siguiente.titulo}
             </span>
           </a>

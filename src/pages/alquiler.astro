@@ -1,0 +1,154 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { equiposAlquiler } from '../data/alquiler.js';
+
+const equiposVisibles = equiposAlquiler
+  .filter((eq) => eq.activo)
+  .map((eq) => ({
+    ...eq,
+    fallbackUrl: `https://via.placeholder.com/300x200/111827/0052CC?text=${eq.fallback}`,
+    waUrl: `https://wa.me/59171060734?text=${encodeURIComponent(
+      `Hola Axon Lab, deseo consultar disponibilidad para el Alquiler de ${eq.waItem}.`
+    )}`,
+  }));
+---
+
+<MainLayout
+  title="Axon Lab | Alquiler de Instrumental de Precisión"
+  description="Alquiler de instrumental de laboratorio calibrado en Santa Cruz, Bolivia. Osciloscopios, cámaras termográficas y certificadores de red por 24 horas."
+>
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/5 blur-[150px] pointer-events-none"></div>
+
+  <div class="p-6 lg:p-12 max-w-7xl mx-auto relative z-10">
+    <section class="mb-12 border-b border-gray-800 pb-8 flex justify-between items-end flex-wrap gap-6">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-3">
+          Axon <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500">Rent</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl">
+          Alquiler de instrumental de laboratorio calibrado para proyectos temporales. Maximice el ROI de sus contratos reduciendo costos de inversión en capital fijo.
+        </p>
+      </div>
+      <div class="text-xs bg-axonPanel border border-gray-800 px-4 py-3 rounded-xl max-w-xs">
+        <span class="text-blue-400 font-bold block mb-1">
+          <i class="fa-solid fa-circle-info"></i> Tarifas por 24 Horas
+        </span>
+        <p class="text-gray-500 text-[11px]">
+          Soporte técnico básico incluido durante el periodo de arrendamiento de la planta.
+        </p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {equiposVisibles.map((eq) => (
+        <div
+          data-rent-card
+          data-category={eq.categoriaId}
+          class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-blue-500 transition-all duration-300 shadow-lg flex flex-col group"
+        >
+          <div class="h-48 bg-gray-950 flex items-center justify-center p-6 border-b border-gray-800 relative">
+            <span class="absolute top-3 left-3 bg-blue-600/10 text-blue-400 border border-blue-500/20 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+              {eq.categoriaLabel}
+            </span>
+            <img
+              src={eq.img}
+              alt={eq.alt}
+              data-fallback={eq.fallbackUrl}
+              onerror="this.onerror=null; this.src=this.dataset.fallback;"
+              class="max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <div class="p-6 flex flex-col flex-grow">
+            <h2 class="text-xl font-bold text-white mb-3 tracking-tight">{eq.nombre}</h2>
+
+            {eq.specs && (
+              <ul class="text-sm text-gray-400 mb-6 flex-grow space-y-1">
+                {eq.specs.map((spec) => (
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                    <span>{spec}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {!eq.specs && eq.descripcion && (
+              <p class="text-sm text-gray-400 mb-6 flex-grow leading-relaxed">{eq.descripcion}</p>
+            )}
+
+            <div class="flex justify-between items-center mb-6 bg-gray-950 px-4 py-2.5 rounded-xl border border-gray-800">
+              <span class="text-xs text-gray-500 uppercase font-bold tracking-wider">Costo Diario</span>
+              <span class="text-xl font-black text-blue-400">
+                {eq.precio} Bs <span class="text-xs font-normal text-gray-500">/ 24h</span>
+              </span>
+            </div>
+
+            <a
+              href={eq.waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full bg-axonBlue hover:bg-blue-600 text-white text-center font-bold py-3 rounded-lg transition-all flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-calendar-check"></i> Reservar Equipo
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div id="emptyRentState" class="hidden text-center py-16 bg-axonPanel/50 border border-gray-800 rounded-2xl mt-4">
+      <i class="fa-solid fa-screwdriver-wrench text-3xl text-gray-600 mb-3"></i>
+      <p class="text-gray-300 font-semibold">Equipos en proceso de calibración</p>
+      <p class="text-gray-500 text-sm mt-1">Contáctanos por WhatsApp para consultar disponibilidad inmediata en laboratorio.</p>
+    </div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('[data-filter-btn]');
+    const rentCards = document.querySelectorAll('[data-rent-card]');
+    const emptyState = document.getElementById('emptyRentState');
+    const sidebar = document.getElementById('mainSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    const activeBtnClasses = ['bg-blue-600/20', 'text-blue-400', 'font-semibold', 'border-blue-500/30'];
+    const inactiveBtnClasses = ['text-gray-300', 'hover:text-white', 'hover:bg-white/5', 'border-transparent'];
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const catId = btn.dataset.filterBtn || 'todos';
+        let visibles = 0;
+
+        rentCards.forEach((card) => {
+          const match = catId === 'todos' || card.dataset.category === catId;
+          card.classList.toggle('hidden', !match);
+          if (match) visibles++;
+        });
+
+        emptyState?.classList.toggle('hidden', visibles > 0);
+
+        filterButtons.forEach((b) => {
+          const isCurrent = b.dataset.filterBtn === catId;
+          const icon = b.querySelector('i');
+
+          if (isCurrent) {
+            b.classList.remove(...inactiveBtnClasses);
+            b.classList.add(...activeBtnClasses);
+            icon?.classList.remove('text-gray-400');
+            icon?.classList.add('text-blue-400');
+          } else {
+            b.classList.remove(...activeBtnClasses);
+            b.classList.add(...inactiveBtnClasses);
+            icon?.classList.remove('text-blue-400');
+            icon?.classList.add('text-gray-400');
+          }
+        });
+
+        if (window.innerWidth < 1024 && sidebar && !sidebar.classList.contains('-translate-x-full')) {
+          sidebar.classList.add('-translate-x-full');
+          overlay?.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</MainLayout>

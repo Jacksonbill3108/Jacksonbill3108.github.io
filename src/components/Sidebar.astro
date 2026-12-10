@@ -1,6 +1,7 @@
 ---
 import { cursos } from '../data/cursos.js';
-import { categoriasGadgets, productosGadgets } from '../data/gadgets.js';
+import { categoriasTienda, productosTienda } from '../data/tienda.js';
+import { categoriasAlquiler, equiposAlquiler } from '../data/alquiler.js';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -8,14 +9,25 @@ const cursoActivo = Object.values(cursos).find(
   (curso) => currentPath === curso.rutaBase || currentPath.startsWith(`${curso.rutaBase}/`)
 );
 
-const esTiendaGadgets = currentPath === '/gadgets';
-const sidebarFijoDesktop = Boolean(cursoActivo || esTiendaGadgets);
+const tiendaActiva = currentPath === '/gadgets' ? 'gadgets' : currentPath === '/b2b' ? 'b2b' : null;
+const esAlquiler = currentPath === '/alquiler';
+const sidebarFijoDesktop = Boolean(cursoActivo || tiendaActiva || esAlquiler);
 
-// Calcula cuántos productos hay por cada categoría
-const contarPorCategoria = (id: string) =>
+const categoriasDeTienda = tiendaActiva ? categoriasTienda[tiendaActiva] : [];
+const productosDeTienda = tiendaActiva
+  ? productosTienda.filter((p) => Boolean(p.categorias[tiendaActiva]))
+  : [];
+
+const contarProductosTienda = (catId) =>
+  catId === 'todos'
+    ? productosDeTienda.length
+    : productosDeTienda.filter((p) => p.categorias[tiendaActiva] === catId).length;
+
+const equiposActivos = equiposAlquiler.filter((eq) => eq.activo);
+const contarEquipos = (id) =>
   id === 'todos'
-    ? productosGadgets.length
-    : productosGadgets.filter((p) => p.categoriaId === id).length;
+    ? equiposActivos.length
+    : equiposActivos.filter((eq) => eq.categoriaId === id).length;
 ---
 
 <aside
@@ -78,14 +90,14 @@ const contarPorCategoria = (id: string) =>
           })}
         </ul>
       </div>
-    ) : esTiendaGadgets ? (
+    ) : tiendaActiva ? (
       <div>
-        {/* 2. MODO CATEGORÍAS TIENDA GADGETS */}
+        {/* 2. MODO CATEGORÍAS DE TIENDA (GADGETS O B2B) */}
         <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-3">
           Categorías
         </p>
         <ul class="flex flex-col gap-1.5">
-          {categoriasGadgets.map((cat, idx) => (
+          {categoriasDeTienda.map((cat, idx) => (
             <li>
               <button
                 type="button"
@@ -102,7 +114,38 @@ const contarPorCategoria = (id: string) =>
                   <span>{cat.label}</span>
                 </span>
                 <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">
-                  {contarPorCategoria(cat.id)}
+                  {contarProductosTienda(cat.id)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : esAlquiler ? (
+      <div>
+        {/* 3. MODO INSTRUMENTAL (AXON RENT) */}
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-3">
+          Instrumental
+        </p>
+        <ul class="flex flex-col gap-1.5">
+          {categoriasAlquiler.map((cat, idx) => (
+            <li>
+              <button
+                type="button"
+                data-filter-btn={cat.id}
+                class:list={[
+                  'w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer text-left',
+                  idx === 0
+                    ? 'bg-blue-600/20 text-blue-400 font-semibold border border-blue-500/30'
+                    : 'text-gray-300 hover:text-white hover:bg-white/5 border border-transparent',
+                ]}
+              >
+                <span class="flex items-center gap-3">
+                  <i class={`fa-solid ${cat.icon} w-4 text-center ${idx === 0 ? 'text-blue-400' : 'text-gray-400'}`}></i>
+                  <span>{cat.label}</span>
+                </span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">
+                  {contarEquipos(cat.id)}
                 </span>
               </button>
             </li>
@@ -111,7 +154,7 @@ const contarPorCategoria = (id: string) =>
       </div>
     ) : (
       <div>
-        {/* 3. MODO GENERAL (EMPRESA Y NEGOCIO) */}
+        {/* 4. MODO GENERAL (EMPRESA Y NEGOCIO) */}
         <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-4">
           Líneas de Negocio
         </p>
@@ -158,7 +201,7 @@ const contarPorCategoria = (id: string) =>
   </nav>
 
   {/* Pie dinámico del Sidebar */}
-  {esTiendaGadgets ? (
+  {tiendaActiva ? (
     <div class="p-5 border-t border-gray-800 bg-gray-900/30 shrink-0">
       <a
         href="https://wa.me/59171060734?text=Hola%20Axon%20Lab,%20tengo%20una%20duda%20sobre%20los%20equipos%20de%20la%20tienda."
@@ -168,6 +211,14 @@ const contarPorCategoria = (id: string) =>
       >
         <i class="fa-solid fa-headset text-emerald-400"></i> Soporte de Ventas
       </a>
+    </div>
+  ) : esAlquiler ? (
+    <div class="p-6 border-t border-gray-800 bg-gray-900/30 shrink-0">
+      <p class="text-xs text-gray-500 mb-2 font-semibold uppercase tracking-wider">Requisitos de Alquiler:</p>
+      <div class="text-xs text-gray-400 space-y-1.5">
+        <p class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Depósito de Garantía</p>
+        <p class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Firma de Contrato + C.I.</p>
+      </div>
     </div>
   ) : (
     <div class="p-6 border-t border-gray-800 flex flex-col gap-4 bg-gray-900/30 shrink-0">
