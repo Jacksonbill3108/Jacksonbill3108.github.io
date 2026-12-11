@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/LessonLayout.astro
+title: "Unidad 2: Diagramas de Bloques y Flujo de Señal"
+resumen: "Formulario esencial de álgebra de bloques y regla de ganancia de Mason, acompañado de ejercicios resueltos en video para obtener la función de transferencia equivalente."
+---
+import VideoClase from '../../../components/VideoClase.astro';
+import Ejercicio from '../../../components/Ejercicio.astro';
+import Formula from '../../../components/Formula.astro';
+
+<VideoClase id="SjMPQfLEIXc" titulo="Resumen Conceptual: Bloques vs. Flujo de Señal (5 min)" />
+
+## 1. Formulario Teórico Base
+
+### 1.1. Reducción Básica de Bloques
+
+* **Conexión en cascada (serie):**
+  <Formula tex={String.raw`G_{eq}(s) = G_1(s) \cdot G_2(s)`} />
+
+* **Conexión en paralelo:**
+  <Formula tex={String.raw`G_{eq}(s) = G_1(s) \pm G_2(s)`} />
+
+* **Lazo de retroalimentación canónico** (signo $-$ para retroalimentación positiva, $+$ para negativa):
+  <Formula tex={String.raw`\frac{C(s)}{R(s)} = \frac{G(s)}{1 \mp G(s)H(s)}`} />
+
+### 1.2. Fórmula de Ganancia de Mason (Flujo de Señal)
+
+Para obtener la transmitancia total directamente desde un grafo de flujo de señal sin reducir bloques paso a paso:
+
+<Formula tex={String.raw`T = \frac{Y_{salida}(s)}{Y_{entrada}(s)} = \frac{1}{\Delta} \sum_{k=1}^{N} P_k \Delta_k`} />
+
+Donde el determinante del grafo <Formula inline tex={String.raw`\Delta`} /> se calcula como:
+
+<Formula tex={String.raw`\Delta = 1 - \sum L_i + \sum L_i L_j - \sum L_i L_j L_k + \cdots`} />
+
+* <Formula inline tex={String.raw`P_k`} />: Ganancia de la <Formula inline tex={String.raw`k`} />-ésima trayectoria directa.
+* <Formula inline tex={String.raw`\sum L_i`} />: Suma de ganancias de todos los lazos cerrados individuales.
+* <Formula inline tex={String.raw`\sum L_i L_j`} />: Suma de productos de ganancias de pares de lazos que no se tocan.
+* <Formula inline tex={String.raw`\Delta_k`} />: Determinante <Formula inline tex={String.raw`\Delta`} /> evaluado eliminando los lazos que tocan la trayectoria <Formula inline tex={String.raw`P_k`} />.
+
+---
+
+## 2. Ejercicios Resueltos en Video
+
+Intenta plantear la ecuación o reducir el sistema por tu cuenta antes de abrir la resolución en video.
+
+<Ejercicio
+  numero="2.1"
+  enunciado="Reduzca el diagrama de bloques con múltiples lazos cruzados mostrado en la figura y determine la función de transferencia C(s)/R(s)."
+>
+  {/* Opcional: coloca aquí la imagen del enunciado si no la pones arriba */}
+  {/* ![Diagrama Ejercicio 2.1](/assets/images/Curso_control/ej2_1.png) */}
+
+  **Respuesta esperada:**
+  <Formula tex={String.raw`\frac{C(s)}{R(s)} = \frac{G_1 G_2 G_3}{1 + G_1 G_2 H_1 + G_2 G_3 H_2 + G_1 G_2 G_3}`} />
+
+  <VideoClase id="YM1ixASZFCM" titulo="Resolución Ejercicio 2.1: Movimiento de puntos de suma y bifurcación" />
+</Ejercicio>
+
+<Ejercicio
+  numero="2.2"
+  enunciado="Aplique la fórmula de ganancia de Mason al siguiente diagrama de flujo de señal identificando todas las trayectorias directas y lazos disjuntos."
+>
+  **Respuesta esperada:**
+  <Formula tex={String.raw`T(s) = \frac{G_1 G_2 G_3 (1 - L_3) + G_4 G_3}{1 - (L_1 + L_2 + L_3) + L_1 L_3}`} />
+
+  <VideoClase id="MM8p6WFJ96U" titulo="Resolución Ejercicio 2.2: Aplicación paso a paso de la Regla de Mason" />
+</Ejercicio>
+
+<Ejercicio
+  numero="2.3"
+  enunciado="Convierta el diagrama de bloques de un sistema de control de posición a su grafo de flujo de señal equivalente y verifique su función de transferencia."
+>
+  <VideoClase id="MM8p6WFJ96U" start={1860} titulo="Resolución Ejercicio 2.3: Equivalencia Bloques a Flujo de Señal" />
+</Ejercicio>

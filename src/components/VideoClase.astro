@@ -1,5 +1,14 @@
 ---
-const { id, titulo = 'Video de la clase' } = Astro.props;
+const { id, titulo = 'Video de la clase', start } = Astro.props;
+
+// Limpia el ID por si se pega con parámetros como &t=500s o ?si=...
+const cleanId = String(id).split(/[&?]/)[0].trim();
+
+// Construye los parámetros del embed
+const params = new URLSearchParams({ rel: '0' });
+if (start) {
+  params.set('start', String(start).replace(/s$/i, ''));
+}
 ---
 
 <div class="my-8 bg-slate-900/90 border border-gray-800 rounded-2xl overflow-hidden shadow-xl not-prose">
@@ -10,7 +19,7 @@ const { id, titulo = 'Video de la clase' } = Astro.props;
   <div class="aspect-video w-full bg-black">
     <iframe
       class="w-full h-full"
-      src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+      src={`https://www.youtube-nocookie.com/embed/${cleanId}?${params.toString()}`}
       title={titulo}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen
