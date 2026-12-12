@@ -1,127 +1,277 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+
+const whatsappMessage = encodeURIComponent(
+  'Hola Axon Lab, me gustaría conocer más sobre sus soluciones de digitalización, software e ingeniería.'
+);
+const whatsappUrl = `https://wa.me/59171060734?text=${whatsappMessage}`;
+
+const pilaresVisuales = [
+  {
+    etiqueta: 'Software & Digitalización',
+    titulo: 'Desarrollo Web, Bots e IA',
+    resumen:
+      'Diseño de páginas web corporativas, consultoría en transformación digital, bots operativos y redes neuronales aplicadas.',
+    img: '/img/automatismo.png',
+    alt: 'Desarrollo de software, bots e inteligencia artificial en Axon Lab',
+    fallback: 'https://placehold.co/800x500/111827/3B82F6?text=Software+%26+IA',
+  },
+  {
+    etiqueta: 'Conectividad Inteligente',
+    titulo: 'Ecosistemas IoT e IIoT',
+    resumen:
+      'Interconexión de sensores, dispositivos en campo y plataformas en la nube para monitoreo y control en tiempo real.',
+    img: '/img/lorawan.png',
+    alt: 'Redes industriales IoT y telemetría Axon Lab',
+    fallback: 'https://placehold.co/800x500/111827/38BDF8?text=IoT+%26+IIoT',
+  },
+  {
+    etiqueta: 'Ingeniería de Campo',
+    titulo: 'Automatización y Soporte Industrial',
+    resumen:
+      'Automatización de procesos, reparación especializada de equipos industriales, redes y sistemas eléctricos normados.',
+    img: '/img/img16.jpg',
+    alt: 'Automatización y mantenimiento industrial Axon Lab',
+    fallback: 'https://placehold.co/800x500/111827/94A3B8?text=Automatizacion+Industrial',
+  },
+];
 ---
 
-<MainLayout title="Axon Lab | Ingeniería Electrónica y Soluciones Industriales">
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-96 bg-blue-600/10 blur-[120px] pointer-events-none"></div>
+<MainLayout title="Axon Lab | Ingeniería Digital, IoT y Automatización Industrial">
+  {/* Resplandor ambiental sutil */}
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-axonBlue/15 blur-[130px] pointer-events-none"></div>
 
-  <div class="p-6 lg:p-12 max-w-7xl mx-auto relative z-10">
-    <!-- Hero Banner -->
-    <section class="relative w-full h-[50vh] md:h-[65vh] rounded-2xl overflow-hidden shadow-2xl border border-gray-700/50 mb-16 flex items-center group">
-      <div class="absolute inset-0 w-full h-full bg-gray-900">
+  <div class="p-6 lg:p-12 max-w-7xl mx-auto relative z-10 space-y-24">
+    
+    {/* 1. HERO BANNER VISUAL: IMAGEN PROTAGONISTA + PROPUESTA DE VALOR CONCISA */}
+    <section class="relative w-full min-h-[520px] md:min-h-[600px] rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex items-center group">
+      {/* Fotografía principal nítida */}
+      <div class="absolute inset-0 w-full h-full bg-gray-950">
         <img
           src="/img/9.jpg"
-          alt="Ingeniería Aplicada Axon Lab"
-          class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000 ease-out"
+          alt="Laboratorio e Ingeniería Aplicada Axon Lab"
+          class="w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-1000 ease-out"
         />
       </div>
 
-      <div class="absolute inset-0 bg-gradient-to-r from-axonDark/95 via-axonDark/70 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-axonDark/90 via-transparent to-transparent md:hidden"></div>
+      {/* Degradados estratégicos: protegen lectura a la izquierda y dejan ver la foto a la derecha */}
+      <div class="absolute inset-0 bg-gradient-to-r from-axonDark via-axonDark/85 to-axonDark/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-axonDark via-transparent to-axonDark/30"></div>
 
-      <div class="relative z-20 w-full p-8 md:p-12 lg:p-16 max-w-3xl">
-        <div class="inline-block bg-blue-500/20 border border-blue-500/30 text-blue-400 font-bold tracking-widest uppercase text-xs px-3 py-1 rounded-full mb-4 backdrop-blur-sm">
-          Laboratorio de Precisión
+      {/* Contenido textual corto y directo */}
+      <div class="relative z-20 w-full p-8 md:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-axonDark/80 border border-blue-500/40 text-blue-400 font-mono font-bold tracking-widest uppercase text-xs px-3.5 py-1.5 rounded-full mb-5 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+            Ingeniería Digital & Industrial
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white mb-5 leading-[1.08] tracking-tight">
+            Tecnología que conecta <span class="text-blue-400">Software</span> e <span class="text-white">Industria</span>
+          </h1>
+
+          <p class="text-gray-200 text-base md:text-lg mb-8 max-w-xl leading-relaxed">
+            Impulsamos empresas mediante desarrollo web, consultoría digital, bots, inteligencia artificial, soluciones IoT/IIoT y automatización industrial.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="/servicios"
+              class="bg-axonBlue hover:bg-blue-600 text-white font-bold py-3.5 px-8 rounded-xl transition-all shadow-[0_0_25px_rgba(0,82,204,0.45)] flex items-center justify-center gap-2.5"
+            >
+              Ver Nuestros Servicios <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-axonDark/80 backdrop-blur-md border border-gray-600 text-white hover:border-blue-400 hover:bg-axonDark font-bold py-3.5 px-8 rounded-xl transition-all flex items-center justify-center gap-2.5"
+            >
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i> Contactar Ingeniería
+            </a>
+          </div>
         </div>
-        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight tracking-tight">
-          Desarrollo <br class="hidden md:block" /> Tecnológico <span class="text-blue-500">Integrado</span>
-        </h1>
-        <p class="text-gray-300 text-sm md:text-lg mb-8 max-w-xl leading-relaxed">
-          Dejamos atrás la improvisación técnica. Diseñamos, automatizamos y reparamos infraestructura industrial bajo estrictas normativas de ingeniería.
-        </p>
 
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/servicios" class="bg-axonBlue hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg transition-all shadow-[0_0_20px_rgba(0,82,204,0.4)] flex items-center justify-center gap-2">
-            Ver Soluciones <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a
-            href="https://wa.me/59171060734?text=Hola%20Axon%20Lab,%20necesito%20agendar%20un%20diagnóstico%20técnico."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="bg-transparent border border-gray-500 text-gray-300 hover:text-white hover:border-white hover:bg-white/10 font-bold py-3 px-8 rounded-lg transition-all flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-headset"></i> Agendar Diagnóstico
-          </a>
+        {/* Etiqueta flotante de enfoque (solo escritorio) */}
+        <div class="hidden xl:flex flex-col gap-2 bg-axonDark/85 backdrop-blur-md border border-gray-700/80 p-5 rounded-xl max-w-xs shrink-0">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-blue-400">// ENFOQUE INTEGRAL</span>
+          <p class="text-xs text-gray-300 leading-relaxed">
+            Desde la presencia digital y automatización de procesos hasta la instrumentación electrónica en campo.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ADN Axon Lab -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center mb-20 border-t border-gray-800/60 pt-16">
-      <div class="lg:col-span-1">
-        <p class="text-blue-500 font-mono font-bold uppercase tracking-wider text-sm mb-2">// ADN AXON LAB</p>
-        <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
-          Ingeniería que transforma procesos corporativos
-        </h2>
-      </div>
-      <div class="lg:col-span-2 text-gray-400 space-y-6 text-base md:text-lg leading-relaxed">
-        <p>
-          En <strong class="text-white">Axon Lab</strong>, rompemos el paradigma de los laboratorios tradicionales. No operamos bajo una fachada comercial masiva de transeúntes; funcionamos como una central de ingeniería táctica, digital y relacional orientada estrictamente al sector corporativo e industrial.
-        </p>
-        <p>
-          Nuestra misión es mitigar los riesgos críticos de su empresa a través de la instrumentación de precisión, el desarrollo electrónico a medida y la automatización robusta. Diseñamos hardware y software para resolver los problemas donde otros solo sugieren cambiar placas completas.
-        </p>
-      </div>
-    </section>
-
-    <!-- Visión -->
-    <section class="mb-20">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-2xl md:text-4xl font-bold text-white mb-3">La Visión que rige nuestro estándar</h2>
-        <p class="text-gray-500 text-sm md:text-base">
-          Proyectamos a Axon Lab como el centro de desarrollo electrónico de referencia, apalancando tecnología y capacitación especializada.
-        </p>
+    {/* 2. QUÉ HACEMOS: VITRINA VISUAL DE 3 ÁREAS (SIN EXPLAYARSE) */}
+    <section>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="text-blue-500 font-mono font-bold uppercase tracking-wider text-xs mb-2">// QUÉ HACEMOS</p>
+          <h2 class="text-2xl md:text-4xl font-black text-white tracking-tight">
+            Soluciones diseñadas para escalar su operación
+          </h2>
+        </div>
+        <a
+          href="/servicios"
+          class="text-sm font-bold text-blue-400 hover:text-blue-300 inline-flex items-center gap-2 transition-colors"
+        >
+          Explorar catálogo completo de servicios <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-gray-900 border border-gray-800 p-8 rounded-xl hover:border-blue-500 transition-all group">
-          <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-500 group-hover:text-white transition-all">
-            <i class="fa-solid fa-gauge-high"></i>
+        {pilaresVisuales.map((item) => (
+          <a
+            href="/servicios"
+            class="group bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-blue-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col"
+          >
+            {/* Contenedor de imagen */}
+            <div class="relative w-full aspect-[16/10] overflow-hidden bg-gray-950">
+              <img
+                src={item.img}
+                alt={item.alt}
+                onerror={`this.onerror=null;this.src='${item.fallback}';`}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/20 to-transparent"></div>
+              <span class="absolute top-3 left-3 bg-axonDark/85 backdrop-blur-md border border-gray-700 text-blue-400 font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                {item.etiqueta}
+              </span>
+            </div>
+
+            {/* Texto breve */}
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+                  {item.titulo}
+                </h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                  {item.resumen}
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-gray-800/80 flex items-center justify-between text-xs font-bold text-gray-300 group-hover:text-white">
+                <span>Ver alcance del servicio</span>
+                <i class="fa-solid fa-arrow-right text-blue-400 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {/* 3. SOBRE AXON LAB: FOTOGRAFÍA DE LABORATORIO + ADN */}
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-gray-900/70 border border-gray-800 rounded-2xl p-6 md:p-10 lg:p-12">
+      <div class="lg:col-span-5">
+        <div class="relative rounded-xl overflow-hidden aspect-[4/3] border border-gray-800 shadow-lg">
+          <img
+            src="/img/11.jpg"
+            alt="Ingeniería y diagnóstico en Axon Lab"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A0F1A/3B82F6?text=Axon+Lab';"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-axonDark/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-gray-300">
+            <span>SANTA CRUZ · BOLIVIA</span>
+            <span class="text-blue-400 font-bold">IT + OT LAB</span>
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Máximo Retorno (ROI)</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">
-            Cada diagnóstico, diseño de circuito impreso o automatización está planificado para reducir sus costos operativos y asegurar una alta rentabilidad.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        <p class="text-blue-500 font-mono font-bold uppercase tracking-wider text-xs">// SOBRE NOSOTROS</p>
+        <h2 class="text-2xl md:text-4xl font-black text-white tracking-tight leading-tight">
+          Una firma de ingeniería orientada a resultados reales
+        </h2>
+        <p class="text-gray-300 text-base leading-relaxed">
+          En <strong class="text-white">Axon Lab</strong> combinamos el desarrollo de software moderno con la ingeniería electrónica e industrial. Ayudamos a negocios, instituciones e industrias a digitalizar sus procesos, automatizar tareas críticas y mantener su equipamiento operativo con respaldo técnico especializado.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <span class="text-xs font-medium text-gray-300 bg-axonDark border border-gray-800 px-3.5 py-1.5 rounded-lg">
+            <i class="fa-solid fa-check text-blue-400 mr-1.5"></i> Consultoría a medida
+          </span>
+          <span class="text-xs font-medium text-gray-300 bg-axonDark border border-gray-800 px-3.5 py-1.5 rounded-lg">
+            <i class="fa-solid fa-check text-blue-400 mr-1.5"></i> Implementación llave en mano
+          </span>
+          <span class="text-xs font-medium text-gray-300 bg-axonDark border border-gray-800 px-3.5 py-1.5 rounded-lg">
+            <i class="fa-solid fa-check text-blue-400 mr-1.5"></i> Soporte técnico directo
+          </span>
+        </div>
+      </div>
+    </section>
+
+    {/* 4. MISIÓN Y VISIÓN */}
+    <section>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-blue-500 font-mono font-bold uppercase tracking-wider text-xs mb-2">// IDENTIDAD CORPORATIVA</p>
+        <h2 class="text-2xl md:text-4xl font-black text-white tracking-tight">
+          Nuestro propósito y proyección
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Misión */}
+        <div class="bg-gradient-to-br from-gray-900 to-axonPanel border border-gray-800 p-8 md:p-10 rounded-2xl relative overflow-hidden">
+          <div class="w-12 h-12 bg-blue-500/10 border border-blue-500/30 text-blue-400 rounded-xl flex items-center justify-center text-xl mb-6">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Misión</h3>
+          <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            Brindar soluciones integrales de ingeniería de software, digitalización, IoT y automatización industrial que optimicen los procesos operativos de nuestros clientes, elevando su eficiencia, confiabilidad y competitividad mediante tecnología aplicada y soporte técnico de alto estándar.
           </p>
         </div>
-        <div class="bg-gray-900 border border-gray-800 p-8 rounded-xl hover:border-blue-500 transition-all group">
-          <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-500 group-hover:text-white transition-all">
-            <i class="fa-solid fa-shield-halved"></i>
+
+        {/* Visión */}
+        <div class="bg-gradient-to-br from-gray-900 to-axonPanel border border-gray-800 p-8 md:p-10 rounded-2xl relative overflow-hidden">
+          <div class="w-12 h-12 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-xl flex items-center justify-center text-xl mb-6">
+            <i class="fa-solid fa-eye"></i>
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Blindaje Operativo</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">
-            No improvisamos. Utilizamos instrumentación avanzada y normas estandarizadas para certificar que sus sistemas funcionen de forma ininterrumpida.
-          </p>
-        </div>
-        <div class="bg-gray-900 border border-gray-800 p-8 rounded-xl hover:border-blue-500 transition-all group">
-          <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-500 group-hover:text-white transition-all">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-2">Simbiosis Académica</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">
-            Creemos en el crecimiento acelerado. Nuestra plataforma educativa forma el talento del mañana, inyectando código y teoría avanzada en el mercado local.
+          <h3 class="text-2xl font-bold text-white mb-3">Visión</h3>
+          <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            Consolidarnos como un referente regional en convergencia tecnológica, liderando la integración entre inteligencia artificial, ecosistemas conectados e infraestructura industrial, mientras impulsamos la transferencia de conocimiento y el desarrollo del talento técnico.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Métricas -->
-    <section class="bg-gradient-to-r from-gray-900 via-axonPanel to-gray-900 border border-gray-800 rounded-2xl p-8 md:p-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center mb-10 shadow-xl">
-      <div>
-        <span class="block text-4xl md:text-5xl font-black text-white mb-1 tracking-tight">100%</span>
-        <span class="text-xs md:text-sm text-gray-400 font-medium uppercase tracking-wider">Disponibilidad Digital</span>
+    {/* 5. BANNER DE CIERRE: ACCESO A PORTAFOLIO Y CONTACTO */}
+    <section class="relative rounded-2xl overflow-hidden border border-gray-800 bg-axonPanel">
+      <div class="absolute inset-0">
+        <img
+          src="/img/10.jpg"
+          alt="Proyectos ejecutados por Axon Lab"
+          class="w-full h-full object-cover opacity-20"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-axonDark via-axonDark/95 to-axonDark/80"></div>
       </div>
-      <div>
-        <span class="block text-4xl md:text-5xl font-black text-blue-400 mb-1 tracking-tight">0</span>
-        <span class="text-xs md:text-sm text-gray-400 font-medium uppercase tracking-wider">Fricción Comercial</span>
-      </div>
-      <div>
-        <span class="block text-4xl md:text-5xl font-black text-white mb-1 tracking-tight">24h</span>
-        <span class="text-xs md:text-sm text-gray-400 font-medium uppercase tracking-wider">Logística de Alquiler</span>
-      </div>
-      <div>
-        <span class="block text-4xl md:text-5xl font-black text-blue-400 mb-1 tracking-tight">Bs 0</span>
-        <span class="text-xs md:text-sm text-gray-400 font-medium uppercase tracking-wider">Comisiones por Intermediarios</span>
+
+      <div class="relative z-10 p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl md:text-3xl font-black text-white mb-2">
+            ¿Listo para modernizar su empresa o proyecto?
+          </h2>
+          <p class="text-gray-400 text-sm md:text-base">
+            Revise nuestras implementaciones reales o agende una reunión directa para evaluar sus requerimientos técnicos.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto shrink-0">
+          <a
+            href="/projects"
+            class="bg-white/5 hover:bg-white/10 border border-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all text-center"
+          >
+            Ver Portafolio
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-axonBlue hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(0,82,204,0.4)] text-center"
+          >
+            Solicitar Asesoría
+          </a>
+        </div>
       </div>
     </section>
+
   </div>
 </MainLayout>
